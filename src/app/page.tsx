@@ -1,66 +1,62 @@
-import Image from "next/image";
+import DashboardLayout from "@/components/layout/DashboardLayout";
 import styles from "./page.module.css";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <DashboardLayout>
+      <div className={styles.summaryGrid}>
+        <div className={`${styles.card} glass`}>
+          <p className={styles.cardLabel}>Hoy - Reservas</p>
+          <h3 className={styles.cardValue}>12</h3>
+          <span className={styles.cardTrend}>+2 desde ayer</span>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className={`${styles.card} glass`}>
+          <p className={styles.cardLabel}>Hoy - Ingresos</p>
+          <h3 className={styles.cardValue}>1.450 €</h3>
+          <span className={styles.cardTrend}>+15% vs media</span>
         </div>
-      </main>
-    </div>
+
+        <div className={`${styles.card} glass`}>
+          <p className={styles.cardLabel}>Embarcaciones Activas</p>
+          <h3 className={styles.cardValue}>8 / 10</h3>
+          <span className={styles.cardStatus}>2 en mantenimiento</span>
+        </div>
+
+        <div className={`${styles.card} glass`}>
+          <p className={styles.cardLabel}>Próxima Salida</p>
+          <h3 className={styles.cardValue}>11:30</h3>
+          <span className={styles.cardDetail}>Jetski x3 - Puerto Deportivo</span>
+        </div>
+      </div>
+
+      <div className={styles.mainGrid}>
+        <div className={`${styles.wideCard} glass`}>
+          <div className={styles.cardHeader}>
+            <h4>Vista Rápida del Día</h4>
+            <button className={styles.viewAllBtn}>Ver Calendario</button>
+          </div>
+          <div className={styles.placeholderTable}>
+            <p className="text-dim">Cargando datos de disponibilidad en tiempo real...</p>
+          </div>
+        </div>
+
+        <div className={`${styles.verticalCard} glass`}>
+          <div className={styles.cardHeader}>
+            <h4>Alertas del Agente IA</h4>
+          </div>
+          <div className={styles.aiAlerts}>
+            <div className={styles.alertItem}>
+              <span className={styles.alertIcon}>⚠️</span>
+              <p>Conflicto potencial en Puerto Deportivo a las 16:00 (Solo una embarcación disponible).</p>
+            </div>
+            <div className={styles.alertItem}>
+              <span className={styles.alertIcon}>🌤️</span>
+              <p>Previsión de viento fuerte a partir de las 18:00. Avisar a clientes de Parasailing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </DashboardLayout>
   );
 }
