@@ -2,8 +2,8 @@
   "name": "Aquatime Marbella",
   "short_name": "Aquatime",
   "description": "Dashboard de gestión de reservas náuticas de Aquatime Marbella",
-  "start_url": "/aquatime-dashboard/",
-  "scope": "/aquatime-dashboard/",
+  "start_url": "/aquatime_dashboard/",
+  "scope": "/aquatime_dashboard/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0a1628",
@@ -11,17 +11,20 @@
   "lang": "es",
   "icons": [
     {
-      "src": "/aquatime-dashboard/icons/icon-192x192.png",
+      "src": "/aquatime_dashboard/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-      "src": "/aquatime-dashboard/icons/icon-512x512.png",
+      "src": "/aquatime_dashboard/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable any"
     }
   ],
-  "categories": ["business", "productivity"]
+  "categories": [
+    "business",
+    "productivity"
+  ]
 }
